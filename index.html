@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aesthetic Study & Cozy Room Ideas</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            --bg-color: #F9F7F2; /* Creamy White */
+            --card-bg: #FFFFFF;
+            --text-main: #4A4A4A; /* Soft Charcoal */
+            --text-light: #888888;
+            --accent-sage: #C5D1C6; /* Pastel Green */
+            --accent-sage-dark: #A3B1A5;
+            --accent-blush: #F2E6E6; /* Pastel Pink */
+            --font-serif: 'Lora', serif;
+            --font-sans: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; border-radius: 12px; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background: var(--bg-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover { color: var(--accent-sage-dark); }
+
+        /* Mobile Menu Button */
+        .menu-toggle { display: none; cursor: pointer; font-size: 1.5rem; }
+
+        /* --- PAGE SECTIONS --- */
+        .page-section {
+            display: none; /* Hidden by default, JS toggles this */
+            padding: 2rem 5%;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .page-section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- HERO SECTION (HOME) --- */
+        .hero {
+            text-align: center;
+            padding: 4rem 1rem;
+            background-color: var(--accent-blush);
+            border-radius: 20px;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            color: var(--text-light);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--text-main);
+            color: white;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+        
+        .btn:hover { background-color: var(--accent-sage-dark); }
+
+        /* --- CATEGORY GRID (Pinterest Style) --- */
+        .section-title {
+            font-family: var(--font-serif);
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover { transform: translateY(-5px); }
+
+        .card img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .card-content { padding: 1.5rem; }
+        
+        .card-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--accent-sage-dark);
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- PRODUCT RECOMMENDATIONS --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            padding: 1rem;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .product-price {
+            color: var(--text-main);
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .shop-btn {
+            display: block;
+            width: 100%;
+            padding: 8px;
+            background: var(--accent-sage);
+            color: white;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+        
+        .shop-btn:hover { background: var(--accent-sage-dark); }
+
+        /* --- ABOUT & TEXT PAGES --- */
+        .text-page {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+        }
+        
+        .text-page h1 { font-family: var(--font-serif); margin-bottom: 1.5rem; }
+        .text-page p { margin-bottom: 1rem; color: var(--text-light); }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 3rem;
+            background: #f4f1ea;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                right: 0;
+                background: var(--bg-color);
+                width: 100%;
+                padding: 2rem;
+                text-align: center;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            }
+            .nav-links.active { display: flex; }
+            .menu-toggle { display: block; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">Aesthetic Study & Co.</div>
+        <div class="menu-toggle" onclick="toggleMenu()">&#9776;</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#" onclick="showPage('home')">Home</a></li>
+            <li><a href="#" onclick="showPage('blog')">Blog</a></li>
+            <li><a href="#" onclick="showPage('shop')">Shop Favorites</a></li>
+            <li><a href="#" onclick="showPage('about')">About</a></li>
+            <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- 1. HOMEPAGE -->
+    <div id="home" class="page-section active">
+        <div class="hero">
+            <h1>Create Your Dream Study Space</h1>
+            <p>Budget-friendly tips, aesthetic decor ideas, and productivity setups for students who want a cozy sanctuary.</p>
+            <a href="#" onclick="showPage('blog')" class="btn">Start Exploring</a>
+        </div>
+
+        <h2 class="section-title">Browse by Category</h2>
+        <div class="grid-container">
+            <!-- Card 1 -->
+            <div class="card" onclick="showPage('blog')">
+                <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?auto=format&fit=crop&w=500&q=80" alt="Desk Setup">
+                <div class="card-content">
+                    <span class="card-tag">Inspiration</span>
+                    <h3>Study Desk Ideas</h3>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="card" onclick="showPage('blog')">
+                <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=500&q=80" alt="Room Decor">
+                <div class="card-content">
+                    <span class="card-tag">Decor</span>
+                    <h3>Small Room Decor</h3>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="card" onclick="showPage('shop')">
+                <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=500&q=80" alt="Budget">
+                <div class="card-content">
+                    <span class="card-tag">Budget</span>
+                    <h3>Budget Glow Up</h3>
+                </div>
+            </div>
+            <!-- Card 4 -->
+            <div class="card" onclick="showPage('blog')">
+                <img src="https://images.unsplash.com/photo-1497032628192-86f99bcd76bc?auto=format&fit=crop&w=500&q=80" alt="Productivity">
+                <div class="card-content">
+                    <span class="card-tag">Tips</span>
+                    <h3>Productivity Sets</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. BLOG PAGE -->
+    <div id="blog" class="page-section">
+        <h2 class="section-title">Latest Journal Entries</h2>
+        <div class="grid-container">
+            <!-- Blog Post 1 -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=500&q=80" alt="Blog 1">
+                <div class="card-content">
+                    <span class="card-tag">Study Desk Setup</span>
+                    <h3>5 Minimalist Desk Lamps for Focus</h3>
+                    <p style="font-size: 0.9rem; color: #888;">Lighting is key to a cozy study vibe...</p>
+                </div>
+            </div>
+            <!-- Blog Post 2 -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1616464916356-3a777b2b60b1?auto=format&fit=crop&w=500&q=80" alt="Blog 2">
+                <div class="card-content">
+                    <span class="card-tag">Small Room
